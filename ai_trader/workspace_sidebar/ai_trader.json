@@ -1,0 +1,105 @@
+{
+ "app": "ai_trader",
+ "creation": "2026-11-30 15:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Workspace Sidebar",
+ "header_icon": "chart-candlestick",
+ "idx": 0,
+ "items": [
+  {
+   "child": 0,
+   "collapsible": 1,
+   "indent": 0,
+   "label": "Home",
+   "show_arrow": 0,
+   "type": "Link",
+   "keep_closed": 0,
+   "link_to": "AI Trader",
+   "link_type": "Workspace",
+   "icon": "home"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "indent": 0,
+   "label": "Trading",
+   "show_arrow": 1,
+   "type": "Section Break"
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "indent": 0,
+   "label": "Trade Signal",
+   "show_arrow": 0,
+   "type": "Link",
+   "keep_closed": 0,
+   "link_to": "Trade Signal",
+   "link_type": "DocType",
+   "icon": "activity"
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "indent": 0,
+   "label": "Trading Strategy",
+   "show_arrow": 0,
+   "type": "Link",
+   "keep_closed": 0,
+   "link_to": "Trading Strategy",
+   "link_type": "DocType",
+   "icon": "chart-line"
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "indent": 0,
+   "label": "Trading Instrument",
+   "show_arrow": 0,
+   "type": "Link",
+   "keep_closed": 0,
+   "link_to": "Trading Instrument",
+   "link_type": "DocType",
+   "icon": "layers"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "indent": 0,
+   "label": "Setup",
+   "show_arrow": 1,
+   "type": "Section Break"
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "indent": 0,
+   "label": "Risk Profile",
+   "show_arrow": 0,
+   "type": "Link",
+   "keep_closed": 0,
+   "link_to": "Risk Profile",
+   "link_type": "DocType",
+   "icon": "shield-check"
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "indent": 0,
+   "label": "Trading Settings",
+   "show_arrow": 0,
+   "type": "Link",
+   "keep_closed": 0,
+   "link_to": "Trading Settings",
+   "link_type": "DocType",
+   "icon": "settings"
+  }
+ ],
+ "modified": "2026-11-30 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI Trader",
+ "name": "AI Trader",
+ "owner": "Administrator",
+ "standard": 1,
+ "title": "AI Trader"
+}

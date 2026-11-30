@@ -1,0 +1,137 @@
+{
+ "app": "ai_trader",
+ "charts": [],
+ "content": "[{\"id\": \"at_chb\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"AI Trader Overview\", \"col\": 12}}, {\"id\": \"at_sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"at_sc_trade_signal\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Signal\", \"col\": 3}}, {\"id\": \"at_sc_trading_strategy\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trading Strategy\", \"col\": 3}}, {\"id\": \"at_sc_risk_profile\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Risk Profile\", \"col\": 3}}, {\"id\": \"at_sc_trading_settings\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trading Settings\", \"col\": 3}}, {\"id\": \"at_sp2\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"at_card1\", \"type\": \"card\", \"data\": {\"card_name\": \"Trading\", \"col\": 4}}, {\"id\": \"at_card2\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "custom_blocks": [
+  {
+   "custom_block_name": "AI Trader Overview",
+   "label": "AI Trader Overview"
+  }
+ ],
+ "creation": "2026-11-30 15:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "chart-candlestick",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "AI Trader",
+ "links": [
+  {
+   "hidden": 0,
+   "icon": "activity",
+   "is_query_report": 0,
+   "label": "Trading",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Trade Signal",
+   "link_count": 0,
+   "link_to": "Trade Signal",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Trading Strategy",
+   "link_count": 0,
+   "link_to": "Trading Strategy",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Trading Instrument",
+   "link_count": 0,
+   "link_to": "Trading Instrument",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "settings",
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Risk Profile",
+   "link_count": 0,
+   "link_to": "Risk Profile",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Trading Settings",
+   "link_count": 0,
+   "link_to": "Trading Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-30 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI Trader",
+ "name": "AI Trader",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 1.0,
+ "shortcuts": [
+  {
+   "color": "#047857",
+   "doc_view": "List",
+   "label": "Trade Signal",
+   "link_to": "Trade Signal",
+   "type": "DocType"
+  },
+  {
+   "color": "#2490EF",
+   "doc_view": "List",
+   "label": "Trading Strategy",
+   "link_to": "Trading Strategy",
+   "type": "DocType"
+  },
+  {
+   "color": "#D97706",
+   "doc_view": "",
+   "label": "Risk Profile",
+   "link_to": "Risk Profile",
+   "type": "DocType"
+  },
+  {
+   "color": "#6B7280",
+   "doc_view": "",
+   "label": "Trading Settings",
+   "link_to": "Trading Settings",
+   "type": "DocType"
+  }
+ ],
+ "standard": 1,
+ "title": "AI Trader",
+ "type": "Workspace"
+}

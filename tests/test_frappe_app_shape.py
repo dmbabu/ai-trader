@@ -45,3 +45,31 @@ def test_engine_does_not_import_frappe():
             mods = [a.name for a in node.names] if isinstance(node, ast.Import) else \
                    [node.module] if isinstance(node, ast.ImportFrom) and node.module else []
             assert not any(m.split(".")[0] == "frappe" for m in mods), py
+
+
+def test_navigation_files_follow_seal_rules():
+    """SEAL_DEV_RULES §1.4 and §1.6: stamped files, standard, scrub(name) file names, valid tile SVG."""
+    import xml.dom.minidom
+
+    files = {
+        "sidebar": APP / "ai_trader" / "sidebar" / "ai_trader" / "ai_trader.json",
+        "dock": APP / "dock" / "ai_trader" / "ai_trader.json",
+        "workspace": APP / "ai_trader" / "workspace" / "ai_trader" / "ai_trader.json",
+        "desktop_icon": APP / "desktop_icon" / "ai_trader.json",
+        "workspace_sidebar": APP / "workspace_sidebar" / "ai_trader.json",
+    }
+    for kind, path in files.items():
+        d = json.loads(path.read_text())
+        assert d.get("modified") and d.get("standard") == 1, kind
+        assert path.stem == d["name"].lower().replace(" ", "_"), kind
+    sidebar = json.loads(files["sidebar"].read_text())
+    assert sidebar["items"][0]["link_type"] == "Workspace" and sidebar["items"][0]["label"] == "Home"
+    for i, it in enumerate(sidebar["items"]):
+        if it["type"] == "Link" and i:
+            assert it["child"] == 1
+    svg = APP / "public" / "icons" / "ai_trader.svg"
+    xml.dom.minidom.parse(str(svg))
+    text = svg.read_text()
+    assert "currentColor" not in text and 'width="54"' in text and "--" not in text.split("<!--")[1].split("-->")[0]
+    hooks = (APP / "hooks.py").read_text()
+    assert "/assets/ai_trader/icons/ai_trader.svg" in hooks and '"/desk/ai-trader"' in hooks
