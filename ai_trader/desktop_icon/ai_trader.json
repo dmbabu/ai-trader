@@ -1,0 +1,20 @@
+{
+ "app": "ai_trader",
+ "bg_color": "#047857",
+ "docstatus": 0,
+ "doctype": "Desktop Icon",
+ "hidden": 0,
+ "icon": "chart-candlestick",
+ "icon_type": "Link",
+ "idx": 0,
+ "label": "AI Trader",
+ "link_to": "AI Trader",
+ "link_type": "Workspace Sidebar",
+ "logo_url": "/assets/ai_trader/icons/ai_trader.svg",
+ "modified": "2026-11-30 15:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "AI Trader",
+ "owner": "Administrator",
+ "roles": [],
+ "standard": 1
+}

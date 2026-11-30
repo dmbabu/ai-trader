@@ -1,0 +1,184 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:strategy_name",
+ "creation": "2026-11-30 14:40:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "strategy_name",
+  "family",
+  "timeframe",
+  "column_break_1",
+  "status",
+  "approved_by",
+  "approved_on",
+  "rules_section",
+  "instruments",
+  "rules",
+  "parameters",
+  "backtest_section",
+  "bt_return_pct",
+  "bt_max_drawdown_pct",
+  "column_break_bt",
+  "bt_trades",
+  "bt_win_rate_pct",
+  "bt_period",
+  "bt_notes_section",
+  "bt_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "strategy_name",
+   "fieldtype": "Data",
+   "label": "Strategy Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "family",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Family",
+   "options": "Trend Following\nMean Reversion\nSession Breakout\nCarry",
+   "reqd": 1
+  },
+  {
+   "default": "1 day",
+   "fieldname": "timeframe",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Timeframe",
+   "options": "1 day\n1 hour"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Draft",
+   "description": "Only Approved strategies may create trade signals.",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nBacktesting\nApproved\nRetired"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rules_section",
+   "fieldtype": "Section Break",
+   "label": "Rules"
+  },
+  {
+   "fieldname": "instruments",
+   "fieldtype": "Table MultiSelect",
+   "label": "Instruments",
+   "options": "Strategy Instrument"
+  },
+  {
+   "fieldname": "rules",
+   "fieldtype": "Long Text",
+   "label": "Rules in Plain English"
+  },
+  {
+   "default": "{}",
+   "description": "Keep to 3 or 4 tunable settings to limit overfitting.",
+   "fieldname": "parameters",
+   "fieldtype": "Code",
+   "label": "Parameters (JSON)",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "backtest_section",
+   "fieldtype": "Section Break",
+   "label": "Backtest results"
+  },
+  {
+   "fieldname": "bt_return_pct",
+   "fieldtype": "Float",
+   "label": "Annual Return (%)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bt_max_drawdown_pct",
+   "fieldtype": "Float",
+   "label": "Max Drawdown (%)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_bt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bt_trades",
+   "fieldtype": "Int",
+   "label": "Trades",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bt_win_rate_pct",
+   "fieldtype": "Float",
+   "label": "Win Rate (%)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bt_period",
+   "fieldtype": "Data",
+   "label": "Test Period",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bt_notes_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "bt_notes",
+   "fieldtype": "Long Text",
+   "label": "Backtest Notes",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-30 14:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI Trader",
+ "name": "Trading Strategy",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

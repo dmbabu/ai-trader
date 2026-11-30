@@ -1,0 +1,180 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-30 14:40:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "connection_section",
+  "ib_host",
+  "ib_port",
+  "client_id",
+  "column_break_conn",
+  "trading_mode",
+  "live_confirmation",
+  "read_only_api",
+  "history_section",
+  "daily_years",
+  "hourly_years",
+  "column_break_hist",
+  "pacing_seconds",
+  "account_section",
+  "account_id",
+  "net_liquidation",
+  "day_start_equity",
+  "column_break_acct",
+  "peak_equity",
+  "last_synced"
+ ],
+ "fields": [
+  {
+   "fieldname": "connection_section",
+   "fieldtype": "Section Break",
+   "label": "IB Gateway connection"
+  },
+  {
+   "default": "127.0.0.1",
+   "fieldname": "ib_host",
+   "fieldtype": "Data",
+   "label": "Host",
+   "reqd": 1
+  },
+  {
+   "default": "4002",
+   "description": "4002 = IB Gateway paper, 4001 = Gateway live, 7497 = TWS paper, 7496 = TWS live",
+   "fieldname": "ib_port",
+   "fieldtype": "Int",
+   "label": "Port",
+   "reqd": 1
+  },
+  {
+   "default": "17",
+   "fieldname": "client_id",
+   "fieldtype": "Int",
+   "label": "Client ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_conn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Paper",
+   "fieldname": "trading_mode",
+   "fieldtype": "Select",
+   "label": "Trading Mode",
+   "options": "Paper\nLive",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.trading_mode=='Live'",
+   "description": "Type exactly: I understand real money is at risk",
+   "fieldname": "live_confirmation",
+   "fieldtype": "Data",
+   "label": "Live Confirmation Phrase"
+  },
+  {
+   "default": "1",
+   "description": "Keep on until order placement is built and paper-tested.",
+   "fieldname": "read_only_api",
+   "fieldtype": "Check",
+   "label": "Read-only API Connection"
+  },
+  {
+   "fieldname": "history_section",
+   "fieldtype": "Section Break",
+   "label": "Historical data"
+  },
+  {
+   "default": "5",
+   "fieldname": "daily_years",
+   "fieldtype": "Int",
+   "label": "Daily Bars: Years"
+  },
+  {
+   "default": "1",
+   "fieldname": "hourly_years",
+   "fieldtype": "Int",
+   "label": "Hourly Bars: Years"
+  },
+  {
+   "fieldname": "column_break_hist",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "10",
+   "description": "IBKR allows about 60 historical requests per 10 minutes.",
+   "fieldname": "pacing_seconds",
+   "fieldtype": "Float",
+   "label": "Seconds Between Requests"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "account_section",
+   "fieldtype": "Section Break",
+   "label": "Account snapshot"
+  },
+  {
+   "fieldname": "account_id",
+   "fieldtype": "Data",
+   "label": "Account",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_liquidation",
+   "fieldtype": "Currency",
+   "label": "Net Liquidation (USD)",
+   "options": "USD",
+   "read_only": 1
+  },
+  {
+   "fieldname": "day_start_equity",
+   "fieldtype": "Currency",
+   "label": "Day Start Equity (USD)",
+   "options": "USD",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_acct",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "peak_equity",
+   "fieldtype": "Currency",
+   "label": "Peak Equity (USD)",
+   "options": "USD",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_synced",
+   "fieldtype": "Datetime",
+   "label": "Last Synced",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-30 14:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI Trader",
+ "name": "Trading Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,211 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "SIG-.YYYY.-.#####",
+ "creation": "2026-11-30 14:40:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "instrument",
+  "direction",
+  "strategy",
+  "column_break_1",
+  "status",
+  "valid_until",
+  "approved_by",
+  "approved_on",
+  "levels_section",
+  "entry_price",
+  "stop_loss",
+  "take_profit",
+  "column_break_2",
+  "reason",
+  "risk_section",
+  "risk_check",
+  "quantity",
+  "risk_usd",
+  "column_break_3",
+  "reward_risk",
+  "equity_used",
+  "risk_notes_section",
+  "risk_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "instrument",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Instrument",
+   "options": "Trading Instrument",
+   "reqd": 1
+  },
+  {
+   "fieldname": "direction",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Direction",
+   "options": "Long\nShort",
+   "reqd": 1
+  },
+  {
+   "fieldname": "strategy",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Strategy",
+   "options": "Trading Strategy"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Proposed",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Proposed\nApproved\nRejected\nExpired\nCancelled",
+   "reqd": 1
+  },
+  {
+   "fieldname": "valid_until",
+   "fieldtype": "Datetime",
+   "label": "Valid Until"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "levels_section",
+   "fieldtype": "Section Break",
+   "label": "Levels"
+  },
+  {
+   "fieldname": "entry_price",
+   "fieldtype": "Float",
+   "label": "Entry",
+   "precision": "6",
+   "reqd": 1
+  },
+  {
+   "fieldname": "stop_loss",
+   "fieldtype": "Float",
+   "label": "Stop Loss",
+   "precision": "6",
+   "reqd": 1
+  },
+  {
+   "fieldname": "take_profit",
+   "fieldtype": "Float",
+   "label": "Target",
+   "precision": "6",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Why"
+  },
+  {
+   "fieldname": "risk_section",
+   "fieldtype": "Section Break",
+   "label": "Risk check"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "risk_check",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Risk Check",
+   "options": "Pending\nPassed\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "label": "Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "risk_usd",
+   "fieldtype": "Currency",
+   "label": "Risk (USD)",
+   "options": "USD",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reward_risk",
+   "fieldtype": "Float",
+   "label": "Reward to Risk",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "equity_used",
+   "fieldtype": "Currency",
+   "label": "Equity Used for Sizing (USD)",
+   "options": "USD",
+   "read_only": 1
+  },
+  {
+   "fieldname": "risk_notes_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "risk_notes",
+   "fieldtype": "Small Text",
+   "label": "Risk Gate Notes",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-30 14:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI Trader",
+ "name": "Trade Signal",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "instrument,direction,status",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "instrument",
+ "track_changes": 1
+}

@@ -1,0 +1,29 @@
+[project]
+name = "ai_trader"
+authors = [
+    { name = "Keith", email = "noreply@example.com" }
+]
+description = "AI-assisted trading on Interactive Brokers, paper first"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    # frappe is installed and managed by bench
+    "ib_async>=2.0",
+    "pandas>=2.2",
+    "pyarrow>=16",
+    "duckdb>=1.1",
+]
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<17.0.0"
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.dev-dependencies]
+pytest = ">=8"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

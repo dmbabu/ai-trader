@@ -1,0 +1,23 @@
+{
+ "app": "ai_trader",
+ "creation": "2026-11-30 15:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "chart-candlestick",
+   "link_to": "AI Trader",
+   "link_type": "Sidebar",
+   "title": "AI Trader"
+  }
+ ],
+ "modified": "2026-11-30 15:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "ai_trader",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}

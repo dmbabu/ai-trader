@@ -2,9 +2,9 @@ __pycache__/
 *.pyc
 .venv/
 .env
-config/settings.env
-data/
+/data/
 *.parquet
 *.duckdb
 .pytest_cache/
 *.egg-info/
+node_modules/
