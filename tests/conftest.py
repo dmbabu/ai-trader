@@ -1,7 +1,7 @@
 import pytest
 
-from trader.instruments import Instrument
-from trader.risk.limits import RiskLimits
+from ai_trader.engine.instruments import Instrument
+from ai_trader.engine.risk.limits import RiskLimits
 
 
 @pytest.fixture

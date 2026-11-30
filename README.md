@@ -1,77 +1,74 @@
-# ai-trader
+# AI Trader
 
-AI-assisted trading on Interactive Brokers for FX, futures (including gold) and US stocks.
+A Frappe app for AI-assisted trading on Interactive Brokers: FX, futures (including gold) and US stocks.
 Paper trading first. Plan: https://claude.ai/artifact/REVDRzMrkqcdQvRUGzLpAa
 
-This first milestone does **not place orders**. It covers:
+This milestone **places no orders**. It gives you:
 
-- A connection to IB Gateway that is read-only and refuses to run against a live account
-  unless you opt in explicitly.
-- Historical bar download into local Parquet files, queryable with DuckDB.
-- The risk gate and position sizer that every future trade must pass, with tests.
+- **Trading Settings**: IB Gateway connection with a paper-only guard, plus buttons to test the
+  connection, sync account equity, download history and see what is stored.
+- **Risk Profile**: the questionnaire and the hard limits the risk gate enforces, with a button that
+  sets limits from your answers, and a halt switch.
+- **Trading Instrument**: the allow-list (8 starting instruments are created on install).
+- **Trading Strategy**: strategy definitions with backtest results; only Approved strategies can
+  have approved signals.
+- **Trade Signal**: entry, stop and target. Every save runs the risk gate, which sizes the trade or
+  rejects it with reasons. A signal can only be approved if it passes.
 
-## Setup
+## Install
+
+```bash
+cd ~/frappe-bench
+bench get-app https://github.com/dmbabu/ai-trader
+bench --site aitrader.local install-app ai_trader
+```
+
+Then open **Trading Settings**, **Risk Profile** and **Trade Signal** from the awesome bar.
+
+## IB Gateway
 
 1. In IBKR Client Portal, create the paper trading account and share market data with it.
-2. Install [IB Gateway](https://www.interactivebrokers.com/en/trading/ibgateway-stable.php),
-   log in with your **paper** username, and under Configure > Settings > API > Settings:
-   enable ActiveX and Socket Clients, port `4002`, allow localhost only, tick Read-Only API.
-3. Install the project (Python 3.11+):
+2. Install IB Gateway, log in with your **paper** username, and under Configure > Settings > API:
+   enable socket clients, port `4002`, allow localhost, tick Read-Only API.
+3. In Trading Settings, click IBKR > Test Connection, then Sync Account, then Download History.
+   History runs on the `long` queue, so a bench worker must be running.
 
-   ```bash
-   python -m venv .venv && source .venv/bin/activate
-   pip install -e '.[dev]'
-   cp config/settings.env.example config/settings.env
-   ```
-
-4. Check the plumbing, then download history:
-
-   ```bash
-   python scripts/connect_check.py
-   python scripts/backfill.py              # all instruments, takes a while because of IBKR pacing
-   python scripts/backfill.py EURUSD MGC   # or just a few
-   ```
-
-5. Run the tests: `pytest -q`
+Bars are saved as Parquet under `sites/<site>/private/ai_trader/bars/`.
 
 ## Safety rules built in
 
 | Guard | Where |
 | --- | --- |
-| Paper mode refuses live ports 4001 and 7496 | `trader/settings.py` |
-| Live mode needs `TRADER_MODE=live` plus an exact confirmation phrase | `trader/settings.py` |
-| Paper mode disconnects if the Gateway is logged in to a non-paper account (ids not starting with `DU`) | `trader/broker/connection.py` |
-| Connections are read-only by default | `trader/broker/connection.py` |
-| Risk limits are only read from `config/risk.yaml`, with sanity bounds | `trader/risk/limits.py` |
-| The risk package may not import AI, signal or broker code (enforced by a test) | `tests/test_risk_isolation.py` |
-
-## Risk gate
-
-`RiskGate.evaluate(proposal, account)` approves a trade and sizes it, or rejects it with reasons.
-It checks: instrument allow-list, stop and target on the right side of entry, minimum reward to
-risk, daily loss limit, drawdown halt, duplicate positions, open position and per-asset-class
-limits, gross leverage, and whether even one unit fits the per-trade risk budget.
+| Paper mode refuses live ports 4001 and 7496 | `engine/settings.py`, Trading Settings validation |
+| Live mode needs Live selected plus an exact confirmation phrase | same |
+| Paper mode disconnects if the Gateway is logged in to a non-paper account (ids not starting with `DU`) | `engine/broker/connection.py` |
+| Connections are read-only by default | Trading Settings |
+| Risk limits have sanity bounds and a drawdown halt | `engine/risk/`, Risk Profile |
+| The risk engine may not import AI code, the API layer or frappe (enforced by a test) | `tests/test_risk_isolation.py` |
 
 ## Layout
 
 ```
-config/          instruments.yaml, risk.yaml, settings.env.example
-trader/
-  settings.py    environment settings and the paper/live guard
-  instruments.py instrument definitions and USD value per point
-  broker/        IB Gateway connection and contracts (ib_async)
-  data/          historical backfill and the Parquet/DuckDB bar store
-  risk/          limits, sizing, risk gate (no AI imports allowed)
-scripts/         connect_check.py, backfill.py
-tests/
+ai_trader/
+  engine/          pure Python, no frappe: settings guard, instruments, IBKR connection,
+                   backfill + Parquet/DuckDB store, risk limits, sizer, gate
+  trading.py       builds engine objects from DocTypes
+  api.py           whitelisted IBKR calls and the backfill job
+  install.py       creates default instruments and settings
+  ai_trader/doctype/  Trading Settings, Risk Profile, Trading Instrument,
+                      Trading Strategy (+ Strategy Instrument), Trade Signal
+tests/             plain pytest for the engine and app structure
 ```
 
-Next milestones: backtester with costs and walk-forward, strategy families, risk-profile
-questionnaire, AI strategy designer and signal cards, then the paper trading loop.
+Run the engine tests without a site: `pip install pytest && PYTHONPATH=. pytest -q`
+
+## Next milestones
+
+Backtester with costs and walk-forward, strategy families, AI strategy designer that fills
+Trading Strategy, AI analyst that proposes Trade Signals, then the paper order loop.
 
 ## Notes
 
-- Continuous futures (`ContFuture`) only allow one request ending now, so hourly futures
-  history is limited to one chunk for now. Daily history covers the full period.
-- Market data: the US Securities Snapshot and Futures Value Bundle covers stocks and CME group
-  futures; FX quotes are free. Historical bars through the API need matching subscriptions.
+- Continuous futures only allow a request ending now, so hourly futures history is one chunk
+  (about 1 month). Daily covers the full period.
+- Until order placement exists, Approved signals count as open positions for the risk gate.

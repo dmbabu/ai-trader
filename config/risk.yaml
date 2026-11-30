@@ -1,8 +1,0 @@
-# Hard limits. Edit by hand only. Nothing in trader/ai may write to this file.
-risk_per_trade_pct: 0.5        # % of equity lost if the stop is hit
-max_daily_loss_pct: 2.0        # no new trades once today's loss reaches this
-max_drawdown_pct: 10.0         # from peak equity; trading halts until a manual reset
-max_open_positions: 5
-max_positions_per_asset_class: 2
-max_gross_leverage: 2.0        # gross notional / equity
-min_reward_risk: 1.5           # target distance / stop distance

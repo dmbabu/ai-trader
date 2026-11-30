@@ -2,13 +2,13 @@
 import ast
 from pathlib import Path
 
-import trader.risk
+import ai_trader.engine.risk
 
-FORBIDDEN = ("trader.ai", "trader.signals", "trader.designer", "anthropic", "openai", "ib_async")
+FORBIDDEN = ("ai_trader.engine.ai", "ai_trader.ai", "ai_trader.api", "frappe", "anthropic", "openai", "ib_async")
 
 
 def test_risk_package_has_no_forbidden_imports():
-    root = Path(trader.risk.__file__).parent
+    root = Path(ai_trader.engine.risk.__file__).parent
     offenders = []
     for py in root.rglob("*.py"):
         for node in ast.walk(ast.parse(py.read_text())):

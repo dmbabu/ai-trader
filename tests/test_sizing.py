@@ -1,6 +1,6 @@
 import pytest
 
-from trader.risk.sizing import position_size
+from ai_trader.engine.risk.sizing import position_size
 
 
 def test_micro_gold(instruments):

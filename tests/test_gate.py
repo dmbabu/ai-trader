@@ -1,6 +1,6 @@
 import pytest
 
-from trader.risk.gate import AccountState, Position, RiskGate, TradeProposal
+from ai_trader.engine.risk.gate import AccountState, Position, RiskGate, TradeProposal
 
 
 @pytest.fixture

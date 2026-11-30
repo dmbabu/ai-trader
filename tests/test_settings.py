@@ -1,48 +1,42 @@
 import pytest
 
-from trader.broker.connection import verify_accounts
-from trader.settings import LIVE_CONFIRM_PHRASE, SafetyError, load_settings
-
-
-def env(**kw):
-    base = {"IB_PORT": "4002", "TRADER_MODE": "paper"}
-    base.update(kw)
-    return base
+from ai_trader.engine.broker.connection import verify_accounts
+from ai_trader.engine.settings import LIVE_CONFIRM_PHRASE, SafetyError, Settings, check_mode
 
 
 def test_default_is_paper_gateway():
-    s = load_settings({})
+    s = Settings()
+    check_mode(s)
     assert s.mode == "paper" and s.port == 4002 and not s.is_live
 
 
-@pytest.mark.parametrize("port", ["4001", "7496"])
+@pytest.mark.parametrize("port", [4001, 7496])
 def test_paper_mode_refuses_live_ports(port):
     with pytest.raises(SafetyError):
-        load_settings(env(IB_PORT=port))
+        check_mode(Settings(port=port))
 
 
 def test_live_mode_needs_exact_phrase():
     with pytest.raises(SafetyError):
-        load_settings(env(IB_PORT="4001", TRADER_MODE="live", TRADER_LIVE_CONFIRM="yes"))
+        check_mode(Settings(port=4001, mode="live"), "yes")
 
 
 def test_live_mode_refuses_paper_port():
     with pytest.raises(SafetyError):
-        load_settings(env(IB_PORT="4002", TRADER_MODE="live", TRADER_LIVE_CONFIRM=LIVE_CONFIRM_PHRASE))
+        check_mode(Settings(port=4002, mode="live"), LIVE_CONFIRM_PHRASE)
 
 
 def test_live_mode_with_phrase_and_live_port():
-    s = load_settings(env(IB_PORT="4001", TRADER_MODE="live", TRADER_LIVE_CONFIRM=LIVE_CONFIRM_PHRASE))
-    assert s.is_live
+    check_mode(Settings(port=4001, mode="live"), LIVE_CONFIRM_PHRASE)
 
 
 def test_unknown_mode_rejected():
     with pytest.raises(SafetyError):
-        load_settings(env(TRADER_MODE="yolo"))
+        check_mode(Settings(mode="yolo"))
 
 
 def test_paper_mode_rejects_real_account():
-    s = load_settings({})
+    s = Settings()
     verify_accounts(s, ["DU1234567"])
     with pytest.raises(SafetyError):
         verify_accounts(s, ["U7654321"])
